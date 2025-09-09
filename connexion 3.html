@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Facebook - Connexion ou inscription</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e9ebee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+
+    .container {
+      background-color: white;
+      width: 350px;
+      padding: 20px;
+      box-shadow: 0px 0px 10px gray;
+      border-radius: 8px;
+    }
+
+    h2 {
+      color: #1877f2;
+      text-align: center;
+    }
+
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .btn {
+      background-color: #1877f2;
+      color: white;
+      padding: 12px;
+      border: none;
+      width: 100%;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #0f5cc0;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .link a {
+      text-decoration: none;
+      color: #1877f2;
+      cursor: pointer;
+    }
+
+    #signup-form {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+  <script>
+    function toggleSignup() {
+      var form = document.getElementById("signup-form");
+      form.style.display = (form.style.display === "none") ? "block" : "none";
+    }
+
+    function showSignupInfo() {
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+      var password = document.getElementById("password").value;
+      var birth = document.getElementById("birth").value;
+
+      alert(
+        "Informations saisies :\n\n" +
+        "Nom : " + name + "\n" +
+        "Email : " + email + "\n" +
+        "Mot de passe : " + password + "\n" +
+        "Date de naissance : " + birth
+      );
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>facebook</h2>
+
+    <!-- Login Form -->
+    <form>
+      <input type="text" placeholder="Adresse e-mail ou numéro mobile">
+      <input type="password" placeholder="Mot de passe">
+      <button type="submit" class="btn">Se connecter</button>
+    </form>
+
+    <div class="link">
+      <a href="#">Mot de passe oublié ?</a><br><br>
+      <a onclick="toggleSignup()">Créer un nouveau compte</a>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form">
+      <h3>Inscription</h3>
+      <input type="text" id="name" placeholder="Nom complet">
+      <input type="email" id="email" placeholder="Adresse e-mail ou numéro mobile">
+      <input type="password" id="password" placeholder="Créer un mot de passe">
+      <input type="text" id="birth" placeholder="Date de naissance (JJ/MM/AAAA)">
+      <button type="button" class="btn" onclick="showSignupInfo()">S'inscrire</button>
+    </div>
+  </div>
+</body>
+</html>
